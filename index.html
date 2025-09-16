@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Only Roofing Role Play</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9fafb;
+            color: #111827;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #111827;
+        }
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.7;
+            color: #6b7280;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+        .card-header {
+            padding: 16px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0;
+        }
+        .card-content {
+            padding: 16px;
+        }
+        .tabs {
+            margin-bottom: 16px;
+        }
+        .tabs-list {
+            display: flex;
+            background: #f3f4f6;
+            border-radius: 6px;
+            padding: 2px;
+            margin-bottom: 16px;
+        }
+        .tab-trigger {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+        .tab-trigger.active {
+            background: white;
+            color: #111827;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .button-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .button-primary:hover {
+            background: #2563eb;
+        }
+        .button-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        .button-secondary:hover {
+            background: #e5e7eb;
+        }
+        .button-destructive {
+            background: #ef4444;
+            color: white;
+        }
+        .button-destructive:hover {
+            background: #dc2626;
+        }
+        .level-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .voice-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 12px;
+        }
+        .voice-text {
+            font-size: 14px;
+            color: #374151;
+        }
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #d1d5db;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .switch.checked {
+            background: #3b82f6;
+        }
+        .switch-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .switch.checked .switch-thumb {
+            transform: translateX(20px);
+        }
+        .switch-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .switch-label {
+            font-size: 14px;
+            color: #374151;
+        }
+        .stats {
+            font-size: 14px;
+            opacity: 0.7;
+            color: #6b7280;
+        }
+        .tip {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🎯 Voice Only Roofing Role Play</div>
+            <div class="subtitle">Spec aligned scaffold</div>
+        </div>
+
+        <div class="tabs">
+            <div class="tabs-list">
+                <div class="tab-trigger active" data-tab="practice">Practice</div>
+                <div class="tab-trigger" data-tab="tutorial">Tutorial</div>
+                <div class="tab-trigger" data-tab="lab">Objection Lab</div>
+                <div class="tab-trigger" data-tab="editor">Script Editor</div>
+                <div class="tab-trigger" data-tab="leader">Leaderboard</div>
+                <div class="tab-trigger" data-tab="docs">Docs</div>
+            </div>
+
+            <!-- Practice Tab -->
+            <div class="tab-content active" id="practice">
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <h3 class="card-title">Practice</h3>
+                            <div style="display: flex; gap: 12px;">
+                                <div class="switch-row">
+                                    <span class="switch-label">Dev typing</span>
+                                    <div class="switch" id="devTypingSwitch">
+                                        <div class="switch-thumb"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="level-buttons">
+                            <button class="button button-primary">Laydown 🔓</button>
+                            <button class="button button-secondary">Easy 🔒</button>
+                            <button class="button button-secondary">Medium 🔒</button>
+                            <button class="button button-secondary">Hard 🔒</button>
+                            <button class="button button-secondary">Expert 🔒</button>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <button class="button button-primary" id="startButton">
+                                ▶️ Start
+                            </button>
+                            <span class="stats">Timer 0s | Adherence 100%</span>
+                        </div>
+
+                        <div class="voice-display">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span>🎤</span>
+                                <span class="voice-text">Mic active. Speak when ready.</span>
+                            </div>
+                            <span>🔊</span>
+                        </div>
+
+                        <div class="input-group hidden" id="devInputGroup">
+                            <input type="text" class="input" placeholder="Type your line for canvas testing" id="devInput">
+                            <button class="button button-primary" id="sendButton">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tutorial Tab -->
+            <div class="tab-content" id="tutorial">
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <h3 class="card-title">Tutorial</h3>
+                            <div style="display: flex; gap: 12px;">
+                                <div class="switch-row">
+                                    <span class="switch-label">Show hints</span>
+                                    <div class="switch" id="hintsSwitch">
+                                        <div class="switch-thumb"></div>
+                                    </div>
+                                </div>
+                                <div class="switch-row">
+                                    <span class="switch-label">Dev typing</span>
+                                    <div class="switch" id="devTypingSwitch2">
+                                        <div class="switch-thumb"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="level-buttons">
+                            <button class="button button-primary">Laydown 🔓</button>
+                            <button class="button button-secondary">Easy 🔒</button>
+                            <button class="button button-secondary">Medium 🔒</button>
+                            <button class="button button-secondary">Hard 🔒</button>
+                            <button class="button button-secondary">Expert 🔒</button>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <button class="button button-primary">
+                                ▶️ Start
+                            </button>
+                            <span class="stats">Timer 0s | Adherence 100%</span>
+                        </div>
+
+                        <div class="voice-display">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span>🎤</span>
+                                <span class="voice-text">Mic active. Speak when ready.</span>
+                            </div>
+                            <span>🔊</span>
+                        </div>
+
+                        <div style="margin-top: 12px; padding: 12px; background: #f3f4f6; border-radius: 6px; display: none;" id="hintBox">
+                            <div style="font-weight: 500; margin-bottom: 4px;">Live script hint</div>
+                            <div>Ask if anyone inspected after the storm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objection Lab Tab -->
+            <div class="tab-content" id="lab">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Objection Handling Lab</h3>
+                    </div>
+                    <div class="card-content">
+                        <div style="margin-bottom: 8px;">Pick an objection</div>
+                        <select style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; margin-bottom: 12px;">
+                            <option value="has_roofer">has_roofer</option>
+                            <option value="send_report">send_report</option>
+                        </select>
+                        
+                        <div style="margin-bottom: 8px;">
+                            Persona says: <strong>Can you send a report first?</strong>
+                        </div>
+                        
+                        <textarea rows="5" placeholder="Say your handle here with two time windows" 
+                                  style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; margin-bottom: 12px; resize: vertical;"></textarea>
+                        
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <button class="button button-primary">Score handle</button>
+                            <span class="stats">Score: --</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Script Editor Tab -->
+            <div class="tab-content" id="editor">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Script editor</h3>
+                        </div>
+                        <div class="card-content">
+                            <textarea rows="18" style="width: 100%; font-family: monospace; font-size: 12px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; resize: vertical;">
+{
+  "start": { "id": "start", "must": ["owner_check"], "expect": ["owner_check"], "persona": "Hello" },
+  "owner_confirmed": { "id": "owner_confirmed", "must": ["inspection_probe"], "expect": ["inspection_probe"], "persona": "Yes I am the owner" }
+}
+                            </textarea>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Objection bank</h3>
+                        </div>
+                        <div class="card-content">
+                            <textarea rows="18" style="width: 100%; font-family: monospace; font-size: 12px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; resize: vertical;">
+[
+  { "id": "has_roofer", "phrase": "we have a roofer", "node": "obj_has_roofer", "handle": "A storm inspection is not maintenance..." }
+]
+                            </textarea>
+                            <div style="margin-top: 8px;">
+                                <button class="button button-primary">⚙️ Validate draft</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Tab -->
+            <div class="tab-content" id="leader">
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span>🏆</span>
+                                <h3 class="card-title">Leaderboard</h3>
+                            </div>
+                            <div class="stats">XP 0 | Passes 0 | Top streak 0</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div style="font-weight: 500; margin-bottom: 12px;">Coverage heatmap</div>
+                        <div style="display: grid; grid-template-columns: 120px repeat(5, 1fr); gap: 4px; font-size: 12px;">
+                            <div></div>
+                            <div style="padding: 4px; text-align: center; font-weight: 500;">owner</div>
+                            <div style="padding: 4px; text-align: center; font-weight: 500;">inspection</div>
+                            <div style="padding: 4px; text-align: center; font-weight: 500;">schedule</div>
+                            <div style="padding: 4px; text-align: center; font-weight: 500;">email</div>
+                            <div style="padding: 4px; text-align: center; font-weight: 500;">policy</div>
+                            
+                            <div style="padding: 4px; font-weight: 500;">Alex</div>
+                            <div style="height: 24px; background: #dcfce7; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #fef3c7; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #fed7aa; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #fecaca; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #dcfce7; border-radius: 4px;"></div>
+                            
+                            <div style="padding: 4px; font-weight: 500;">Bri</div>
+                            <div style="height: 24px; background: #fef3c7; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #fed7aa; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #fecaca; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #dcfce7; border-radius: 4px;"></div>
+                            <div style="height: 24px; background: #fef3c7; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Docs Tab -->
+            <div class="tab-content" id="docs">
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span>📖</span>
+                            <h3 class="card-title">Run and Test</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div style="font-weight: 500; margin-bottom: 8px;">Plan by phase</div>
+                        <ol style="margin-left: 24px; margin-bottom: 16px;">
+                            <li>Swap voice stubs for WebRTC, STT, and TTS. Do real time adherence and hang up.</li>
+                            <li>Add level engine and unlocks backed by the database. Wire XP and badges.</li>
+                            <li>Add tone from audio with WebAudio features. Replace heuristics.</li>
+                            <li>Publishable Script Editor and Objection Bank with validation and rollback.</li>
+                        </ol>
+
+                        <div style="font-weight: 500; margin-bottom: 8px;">Minimal tests</div>
+                        <ul style="margin-left: 24px; margin-bottom: 16px;">
+                            <li>Voice only: during practice, no transcript or live text is shown.</li>
+                            <li>Hang up rule: skip inspection probe so adherence dips below 0.75. Call ends and bolded misses appear.</li>
+                            <li>Unlocks: pass Laydown three times. Easy unlocks.</li>
+                            <li>Tutorial: hints on shows live script overlay. Hints off hides it and hang up rule turns on.</li>
+                            <li>Lab: scoring increases when two time windows and a differentiation line are present.</li>
+                        </ul>
+
+                        <div style="font-weight: 500; margin-bottom: 8px;">Dev typing fallback</div>
+                        <div style="margin-bottom: 16px;">Toggle in Practice or Tutorial to simulate voice in canvas. Real product hides this.</div>
+
+                        <div style="font-weight: 500; margin-bottom: 8px;">API sketch</div>
+                        <pre style="background: #f3f4f6; padding: 12px; border-radius: 6px; font-size: 12px; overflow: auto; margin-bottom: 16px;">
+POST /session/start { level, script_id? } -> { session_id, voice_ws_url }
+WS   /session/stream  // send audio chunks, receive persona audio
+POST /session/score   -> { adherence, tone, pass, highlights, postmortem }
+GET  /progress        -> { unlocked_levels, xp, streak, badges }
+POST /script/publish  -> { version }
+POST /objection/create -> { id }
+                        </pre>
+
+                        <div style="font-weight: 500; margin-bottom: 8px;">Toggle dev typing</div>
+                        <div class="switch-row">
+                            <div class="switch" id="docsDevTypingSwitch">
+                                <div class="switch-thumb"></div>
+                            </div>
+                            <span class="switch-label">Dev typing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip">Tip: dev typing is a temporary fallback. Live product uses voice only.</div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const tabId = trigger.dataset.tab;
+                
+                // Remove active class from all triggers and contents
+                document.querySelectorAll('.tab-trigger').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked trigger and corresponding content
+                trigger.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Switch functionality
+        document.querySelectorAll('.switch').forEach(switchEl => {
+            switchEl.addEventListener('click', () => {
+                switchEl.classList.toggle('checked');
+                
+                // Handle specific switches
+                if (switchEl.id === 'devTypingSwitch' || switchEl.id === 'devTypingSwitch2') {
+                    const inputGroup = document.getElementById('devInputGroup');
+                    if (inputGroup) {
+                        inputGroup.classList.toggle('hidden');
+                    }
+                }
+                
+                if (switchEl.id === 'hintsSwitch') {
+                    const hintBox = document.getElementById('hintBox');
+                    if (hintBox) {
+                        hintBox.style.display = switchEl.classList.contains('checked') ? 'block' : 'none';
+                    }
+                }
+            });
+        });
+
+        // Start button functionality
+        document.getElementById('startButton').addEventListener('click', () => {
+            const button = document.getElementById('startButton');
+            if (button.textContent.includes('Start')) {
+                button.innerHTML = '⏹️ Stop';
+                button.className = 'button button-destructive';
+            } else {
+                button.innerHTML = '▶️ Start';
+                button.className = 'button button-primary';
+            }
+        });
+
+        // Send button functionality
+        document.getElementById('sendButton').addEventListener('click', () => {
+            const input = document.getElementById('devInput');
+            if (input.value.trim()) {
+                alert('Sent: ' + input.value);
+                input.value = '';
+            }
+        });
+
+        // Enter key for input
+        document.getElementById('devInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('sendButton').click();
+            }
+        });
+    </script>
+</body>
+</html>
